@@ -117,7 +117,12 @@ a.cta:hover { filter: brightness(1.08); }
 .w-card .btn.w { margin-top: 8px; height: 36px; font-size: 16px; }
 .w-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 4px 0; }
 .w-edit { text-align: center; padding-top: 4px; }
-.w-big { font-family: "Barlow SC", sans-serif; font-weight: 700; font-size: 74px; line-height: 1; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.w-big { font-family: "Barlow SC", sans-serif; font-weight: 700; font-size: 60px; line-height: 1; margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+.w-step { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px; border-radius: 13px; background: var(--raised2); font-size: 13px; font-weight: 500; }
+.w-step .i { width: 10px; height: 10px; rotate: -90deg; color: var(--ink2); }
+.w-pad .row.w-rounds { margin-top: 6px; }
+.w-rounds .round.w { margin-top: 0; }
+.round.w.go { background: var(--heat); color: #fff; }
 .w-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-top: 16px; }
 .w-bell { width: 56px; height: 56px; border-radius: 50%; background: var(--heat); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
 .w-bell .i { width: 28px; height: 28px; }
@@ -203,15 +208,14 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .pl { display: block; flex: none; }
 .pl svg { display: block; width: 100%; height: auto; }
 .i { width: 1.15em; height: 1.15em; flex: none; }
-.t34, .d40, .d22, .d26, .d30, .d34, .d54, .d20 { font-family: "Barlow SC", sans-serif; font-weight: 700; margin: 0; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.t34, .d40, .d38, .d22, .d26, .d30, .d34, .d54, .d20 { font-family: "Barlow SC", sans-serif; font-weight: 700; margin: 0; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .t34 { font-size: 34px; }
 .d20 { font-size: 19px; } .d22 { font-size: 22px; } .d26 { font-size: 26px; } .d30 { font-size: 30px; } .d34 { font-size: 36px; }
-.d40 { font-size: 40px; } .d54 { font-size: 54px; }
+.d38 { font-size: 38px; } .d40 { font-size: 40px; } .d54 { font-size: 54px; }
 .grow { flex: 1; min-width: 0; }
 .nm { font-size: 17px; font-weight: 600; }
 /* Le etichette di sezione dell'app (forgeSectionLabel): sopra le card o dentro. */
 .lbl { color: var(--ink2); font-size: 15px; font-weight: 600; margin: 22px 0 -6px; }
-.lbl.in { margin: 0 0 10px; }
 .round { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--raised2); }
 .round.sm { width: 36px; height: 36px; font-size: 12px; }
 .card { background: var(--raised); border-radius: 20px; padding: 18px; margin-top: 16px; }
@@ -224,7 +228,12 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .phone .t34 + .round, .row.between > .t34 { margin-top: 14px; }
 .search { display: flex; align-items: center; gap: 10px; height: 48px; margin-top: 16px; padding: 0 16px; border-radius: 14px; background: var(--raised); color: var(--ink2); font-size: 17px; }
 .search .i { width: 20px; height: 20px; }
-.next .d30 { margin: 4px 0 6px; }
+.next .d38 { margin: 6px 0 4px; }
+/* "Tocca a" col logo davanti, nell'accento (RoutineListView, 2026-11-30). */
+.up-next { gap: 6px; color: var(--heat-text); font-size: 17px; font-weight: 600; }
+.up-next .logo { display: flex; width: 22px; height: 22px; }
+.up-next .logo svg { width: 100%; height: 100%; }
+.round.sm.hot { background: color-mix(in srgb, var(--heat) 22%, transparent); color: var(--heat-text); }
 .sub.sm { font-size: 14px; }
 .card.list { padding: 0 0 0 18px; }
 .li { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); }
@@ -232,15 +241,20 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .li .sub { font-size: 14px; margin-top: 2px; }
 /* La barra in basso di iOS 26: vetro sospeso sopra il contenuto, la scheda aperta in una pillola. */
 .tabs { position: absolute; left: 20px; right: 20px; bottom: 26px; height: 64px; border-radius: 32px; background: color-mix(in srgb, var(--raised) 82%, transparent); box-shadow: inset 0 0 0 1px var(--line), 0 6px 24px var(--shade); display: flex; padding: 5px; }
-.tabs span { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--ink); border-radius: 27px; }
+.tabs span { flex: 1; display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; color: var(--ink); border-radius: 27px; }
 .tabs span svg { width: 26px; height: 22px; fill: currentColor; }
+.tabs small { font-size: 10px; font-weight: 600; white-space: nowrap; }
 .tabs .on { background: var(--raised2); color: var(--heat-text); }
 
 /* Allenamento, vista Lista: l'esercizio in corso aperto con l'obiettivo e la tabella (Serie, Prima,
    kg, reps), gli altri in riga, la serie che tocca nella barra in basso con la spunta. */
 .wk { height: 60px; gap: 10px; margin-top: 4px; }
 .wk .sub { font-size: 14px; }
-.pill { height: 44px; padding: 0 18px; border-radius: 22px; background: var(--raised2); display: flex; align-items: center; font-size: 17px; font-weight: 500; }
+/* L'intestazione dell'allenamento è una capsula: rimpicciolisci, il disco, il nome col menu del giorno. */
+.cap { height: 52px; gap: 10px; padding: 0 18px 0 12px; border-radius: 26px; background: var(--raised2); }
+.cap .shr { display: flex; padding-right: 10px; border-right: 1px solid var(--line); }
+.cap .shr .i { width: 20px; height: 20px; }
+.cap > span:last-child { display: flex; flex-direction: column; }
 .seg { display: flex; gap: 6px; margin: 10px 0 14px; font-size: 16px; color: var(--ink2); }
 .seg span { padding: 8px 14px; border-radius: 18px; }
 .seg .on { background: var(--raised2); color: var(--ink); font-weight: 600; }
@@ -306,7 +320,7 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .three .i { width: 16px; height: 16px; }
 
 /* La Lista di oggi (2026-11): l'esercizio in corso sul tappeto, il filo (un pezzo per serie), il
-   riposo e il mirino accanto al nome; gli esercizi dopo aperti, senza card. */
+   riposo e il segno sulla volta scorsa accanto al nome; gli esercizi dopo aperti, senza card. */
 .nmc { gap: 4px; }
 .nmc .i { width: 14px; height: 14px; color: var(--ink2); }
 .mat { background: var(--mat); box-shadow: inset 0 0 0 1px var(--mat-edge), 0 5px 14px var(--mat-shadow); border-radius: 20px; padding: 12px 14px 10px; margin: 6px -10px 0; }
@@ -320,7 +334,7 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .later .thread i { background: color-mix(in srgb, var(--ink3) 45%, transparent); }
 .thread i.done { background: var(--heat); }
 .thread i.now { background: color-mix(in srgb, var(--heat) 32%, transparent); }
-.meta { gap: 16px; margin-top: 4px; align-items: center; }
+.meta { gap: 2px 16px; margin-top: 4px; align-items: center; flex-wrap: wrap; }
 .meta > .sub { gap: 5px; align-items: center; }
 .meta > .sub .i { width: 16px; height: 16px; }
 .mark { display: inline-flex; align-items: baseline; gap: 5px; }
@@ -448,11 +462,14 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .hist .head { margin: 4px 0 10px; }
 .hist .head .d30 { white-space: nowrap; }
 .hist .head .sub { max-width: 12em; line-height: 1.25; }
-.stats.four { grid-template-columns: repeat(4, 1fr); padding-bottom: 4px; }
+.stats.four { grid-template-columns: repeat(4, auto); justify-content: space-between; padding-bottom: 4px; }
 .stats.four .d22 { font-size: 19px; white-space: nowrap; }
+.stats .cupn { gap: 2px; }
+.cupn .i { width: 15px; height: 15px; }
 .hist .ses { align-items: center; }
 .hist .day { width: 30px; text-align: center; display: flex; flex-direction: column; }
 .hist .day .sub { font-size: 12px; }
+.hist .ses .day:last-child { width: auto; }
 
 /* Apple Watch: 198 × 242 come un 45 mm. */
 .watch { --z: 1.08; --w: 198px; --h: 242px; --m: 10px; --r: 52px; --ring: 0 0 0 9px #222226, 0 0 0 10px #3A3A40; }
@@ -468,10 +485,12 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 .w-pad .d30 { font-size: 30px; line-height: 1; }
 /* Peso e ripetizioni su una riga, come quando ci stanno sul watch (ViewThatFits, scala 0,85). */
 .set-w { padding: 0 12px; }
-.w-num { white-space: nowrap; display: flex; align-items: baseline; gap: 4px; }
-.w-num .d40 { font-size: 36px; }
-.w-num .d30 { font-size: 30px; }
-.w-num .u { font-family: "Barlow SC"; font-weight: 600; font-size: 19px; color: var(--ink2); }
+/* Peso e reps in due riquadri che si toccano (WatchSetLogView, 2026-11-27); sotto il disco e la volta scorsa. */
+.w-pad .row.w-boxes { gap: 5px; margin-top: 10px; }
+.w-box { flex: 1; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--raised2); font-family: "Barlow SC", sans-serif; font-weight: 700; font-size: 36px; font-variant-numeric: tabular-nums; }
+.w-boxes .u { font-family: "Barlow SC"; font-weight: 600; font-size: 19px; color: var(--ink2); }
+.w-pad .row.w-detail { margin-top: 6px; }
+.w-detail .sub { font-size: 13px; }
 .btn.w { height: 42px; border-radius: 21px; margin-top: 12px; font-size: 17px; }
 .w-pad .d54 { font-size: 54px; line-height: 1; margin-top: 2px; }
 .bar { height: 6px; border-radius: 3px; background: #2A2A2E; margin: 8px 0 10px; overflow: hidden; }
