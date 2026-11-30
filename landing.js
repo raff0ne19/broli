@@ -28,6 +28,7 @@
   const I = {
     check: `<svg viewBox="0 0 24 24" class="i"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     play: `<svg viewBox="0 0 24 24" class="i"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>`,
+    minus: `<svg viewBox="0 0 24 24" class="i"><path d="M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     plus: `<svg viewBox="0 0 24 24" class="i"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     skip: `<svg viewBox="0 0 24 24" class="i"><path d="M2 5.5v13l9.5-6.5zM12 5.5v13l9.5-6.5z" fill="currentColor"/></svg>`,
     search: `<svg viewBox="0 0 24 24" class="i"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
@@ -37,7 +38,6 @@
     down: `<svg viewBox="0 0 24 24" class="i"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     share: `<svg viewBox="0 0 24 24" class="i"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M7 11H5.5v9.5h13V11H17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     trophy: `<svg viewBox="0 0 24 24" class="i"><path d="M7 3h10v5.5a5 5 0 0 1-10 0z" fill="currentColor"/><path d="M7 5.5H4v1A3.5 3.5 0 0 0 7.5 10M17 5.5h3v1A3.5 3.5 0 0 1 16.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.5 13h3v4h-3zM8 18h8v3H8z" fill="currentColor"/></svg>`,
-    scope: `<svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     arrowUp: `<svg viewBox="0 0 24 24" class="i"><path d="M12 19.5V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     equal: `<svg viewBox="0 0 24 24" class="i"><path d="M6 9.5h12M6 14.5h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     timer: `<svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4.5l2.5 2M10 2.5h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
@@ -52,9 +52,9 @@
     bars: `<svg viewBox="0 0 24 24"><rect x="2.5" y="12" width="5" height="9.5" rx="1.2"/><rect x="9.5" y="7.5" width="5" height="14" rx="1.2"/><rect x="16.5" y="3" width="5" height="18.5" rx="1.2"/></svg>`,
     person: `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 1 0 22 11 11 0 0 1 0-22zm0 4.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 19c2 2.2 4.6 3.2 7.5 3.2s5.5-1 7.5-3.2c-2-3.5-4.6-4.6-7.5-4.6s-5.5 1.1-7.5 4.6z"/></svg>`,
   };
+  // Il marchio pieno, piccolo: davanti a "Tocca a".
+  const logo = () => { const t = document.createElement("div"); t.innerHTML = markSVG(); drawMark(t, 1, 0); return t.innerHTML; };
   const status = (time = "9:41") => `<div class="sb"><span>${time}</span><span class="island"></span>${I.battery}</div>`;
-  // Il disco della settimana senza il pezzo in corso, come nella lista delle Schede (`current: false`).
-  const settled = (svg) => svg.replace("rgba(226,35,26,.32)", "var(--pl-empty)");
   const x = (w, r) => `${kg(w)} × ${r}`;
   const xkg = (w, r) => `${kg(w)} kg × ${r}`;
 
@@ -82,34 +82,35 @@
   }
 
   const screens = {
+    // Allenamenti (2026-11-30): "Tocca a" col logo nell'accento, il nome grande e solo quello che va fatto;
+    // sotto le schede e l'allenamento libero.
     schede: () => `${status()}<div class="pad">
-      <div class="row between"><div class="t34">${L("Schede", "Routines")}</div><span class="round">${I.plus}</span></div>
-      <div class="search">${I.search}${L("Cerca tra 5 schede", "Search 5 routines")}</div>
-      <div class="lbl">${L("Questa settimana", "This week")}</div>
-      <div class="card row"><span class="pl" style="width:46px">${settled(plate(4, 2))}</span><span class="d22">${L("2 allenamenti di 4", "2 of 4 workouts")}</span></div>
-      <div class="card next"><div class="sub">${L("Tocca a", "Up next")}</div><div class="d30">${L("Gambe A", "Legs A")}</div>
-        <div class="sub sm">${L("5 esercizi, circa 60 minuti. L'ultima volta giovedì.", "5 exercises, about 60 minutes. Last time Thursday.")}</div>
+      <div class="row between"><div class="t34">${L("Allenamenti", "Workouts")}</div><span class="round">${I.plus}</span></div>
+      <div class="card next"><div class="row up-next"><span class="logo">${logo()}</span>${L("Tocca a", "Up next")}</div><div class="d38">${L("Gambe A", "Legs A")}</div>
+        <div class="sub sm">${L("5 esercizi, circa 60 minuti", "5 exercises, about 60 minutes")}</div>
         <div class="btn in">${I.play}${L("Inizia", "Start")}</div></div>
       <div class="lbl">${L("Le tue schede", "Your routines")}</div>
       <div class="card list">${[["Push A", L("6 esercizi, martedì", "6 exercises, Tuesday")], ["Pull A", L("6 esercizi, mercoledì", "6 exercises, Wednesday")]]
         .map(([n, s]) => `<div class="row between li"><div><div class="nm">${n}</div><div class="sub">${s}</div></div><span class="round sm">${I.play}</span></div>`).join("")}</div>
-      </div><div class="tabs"><span class="on">${I.lift}</span><span>${I.figure}</span><span>${I.calendar}</span><span>${I.bars}</span><span>${I.person}</span></div>`,
+      <div class="card list"><div class="row between li"><div><div class="nm red">${L("Allenamento libero", "Free workout")}</div><div class="sub">${L("Aggiungi gli esercizi mentre ti alleni", "Add exercises as you train")}</div></div><span class="round sm hot">${I.play}</span></div></div>
+      </div><div class="tabs">${[[I.lift, L("Allenamenti", "Workouts")], [I.figure, L("Esercizi", "Exercises")], [I.calendar, L("Storico", "History")], [I.bars, L("Statistiche", "Stats")], [I.person, L("Profilo", "Profile")]]
+        .map(([ic, t], i) => `<span${i ? "" : ` class="on"`}>${ic}<small>${t}</small></span>`).join("")}</div>`,
 
     // Allenamento, vista Lista (2026-11): gli esercizi aperti, quello in corso sul tappeto col filo (un
-    // pezzo per serie), il riposo e il mirino accanto al nome; la serie che tocca nella pillola in basso,
+    // pezzo per serie), il riposo e il segno sulla volta scorsa accanto al nome; la serie che tocca nella pillola in basso,
     // col suo numero; dopo la spunta sale il foglio del riposo.
     serie: () => `${status()}<div class="pad">
-      <div class="row wk"><span class="round">${I.shrink}</span><span class="pl" style="width:34px">${plate(5, 0)}</span>
-        <div class="grow"><div class="nm row nmc">${L("Gambe A", "Legs A")}${I.down}</div><div class="sub">24:10</div></div><span class="pill">${L("Termina", "End")}</span></div>
+      <div class="row wk"><span class="cap row"><span class="shr">${I.shrink}</span><span class="pl" style="width:34px">${plate(5, 0)}</span>
+        <span><span class="nm row nmc">${L("Gambe A", "Legs A")}${I.down}</span><span class="sub">24:10</span></span></span></div>
       <div class="mat"><div class="thread" data-thread></div>
         <div class="row between"><div class="d30">${SQUAT}</div><span class="more">${I.more}</span></div>
-        <div class="row meta"><span class="sub row">${I.timer}2:00</span><span class="mark" data-goal></span></div>
+        <div class="row meta"><span class="sub row">${L("Bilanciere", "Barbell")}${I.down}</span><span class="sub row">${I.timer}2:00</span><span class="mark" data-goal></span></div>
         <div class="thead"><span>${L("Serie", "Set")}</span><span>${L("Scorsa", "Last")}</span><span>kg</span><span>reps</span><span></span></div>
         <div class="sets" data-sets></div>
         <div class="addset">${I.plus}${L("Aggiungi serie", "Add set")}</div></div>
       <div class="later"><div class="thread">${"<i></i>".repeat(NEXT_EX[3])}</div>
         <div class="row between"><div class="d30">${NEXT_EX[0]}</div><span class="more">${I.more}</span></div>
-        <div class="row meta"><span class="sub row">${I.timer}1:30</span><span class="mark">${I.scope}<b>${x(NEXT_EX[1], NEXT_EX[2])}</b></span></div>
+        <div class="row meta"><span class="sub row">${L("Bilanciere", "Barbell")}${I.down}</span><span class="sub row">${I.timer}1:30</span></div>
         <div class="thead"><span>${L("Serie", "Set")}</span><span>${L("Scorsa", "Last")}</span><span>kg</span><span>reps</span><span></span></div>
         ${[1, 2].map((i) => `<div class="set next"><span class="n">${i}</span><span class="prev">${x(NEXT_EX[1], NEXT_EX[2])}</span><span class="v">${kg(NEXT_EX[1])}</span><span class="v">${NEXT_EX[2]}</span><span class="chk"><i class="ring"></i></span></div>`).join("")}</div>
       </div>
@@ -136,7 +137,7 @@
           <div class="sl">${[[SQUAT, x(90, 5)], [NEXT_EX[0], x(70, 10)], ["Leg press", x(95, 12)]].map(([n, v]) => `<div class="row between"><span>${n}</span><b>${v}</b></div>`).join("")}</div></div>
         <div class="story-card two"><b class="wm">broli</b><div class="big2">${L("Più di 4", "Over 4")}</div><div class="sn">${L("utilitarie", "small cars")}</div></div></div>
       <div class="sdots"><i class="on"></i><i></i><i></i></div>
-      <div class="card"><div class="lbl in">${L("Riepilogo", "Summary")}</div><div class="stats"><div><span class="d26">19</span><span class="sub">${L("serie", "sets")}</span></div><div><span class="d26">${L("8.420", "8,420")}</span><span class="sub">${L("kg sollevati", "kg lifted")}</span></div><div><span class="d26 red">2</span><span class="sub">${L("record", "PRs")}</span></div></div></div>
+      <div class="card"><div class="nm">${L("Riepilogo", "Summary")}</div><div class="stats"><div><span class="d26">19</span><span class="sub">${L("serie", "sets")}</span></div><div><span class="d26">${L("8.420", "8,420")}</span><span class="sub">${L("kg sollevati", "kg lifted")}</span></div><div><span class="d26 red">2</span><span class="sub">${L("record", "PRs")}</span></div></div></div>
       <div class="card"><div class="nm">${L("Confronto", "Compare")}</div>
         <div class="row head"><span class="d30">${L("4 su 5", "4 of 5")}</span><span class="sub">${L("esercizi meglio della volta scorsa", "exercises better than last time")}</span></div>
         ${[[I.arrowUp, SQUAT, L("2,5 kg in più", "2.5 kg more"), true], [I.arrowUp, NEXT_EX[0], L("1 rep in più", "1 rep more"), true], [I.equal, "Leg curl", L("come la volta scorsa", "same as last time"), false]]
@@ -144,7 +145,8 @@
       </div><div class="acts"><span class="btn sec">${I.share}${L("Condividi", "Share")}</span><span class="btn">${I.check}${L("Fatto", "Done")}</span></div>`,
 
     watchSerie: () => `<div class="w-time">${I.run}18:44</div><div class="w-pad set-w"><div class="row between w-top"><div><b>${SQUAT}</b><div class="sub">${L("Serie 4 di 4", "Set 4 of 4")}</div></div><span class="round w-more">${I.more}</span></div>
-      <div class="row"><span class="pl" style="width:62px">${plate(4, 3, "4")}</span><div class="w-num"><span class="d40">${kg(90)}</span><span class="u">×</span><span class="d30">5</span></div></div>
+      <div class="row w-boxes"><span class="w-box">${kg(90)}</span><span class="u">×</span><span class="w-box">5</span></div>
+      <div class="row between w-detail"><span class="pl" style="width:20px">${plate(4, 3)}</span><span class="sub">${L("Scorsa", "Last")} ${x(87.5, 5)}</span></div>
       <div class="btn w" data-wpress>${I.check}${L("Fatta", "Done")}</div></div><div class="dots"><i></i><i class="on"></i><i></i></div>`,
 
     watchRiposo: () => `<div class="w-time">${I.run}18:42</div><div class="w-pad"><span class="sub">${L("Riposo", "Rest")}</span>
@@ -163,13 +165,14 @@
       ${[[L("Gambe A", "Legs A"), L("5 esercizi, 19 serie, circa 60 minuti", "5 exercises, 19 sets, about 60 minutes")], ["Push A", L("6 esercizi, 18 serie, circa 55 minuti", "6 exercises, 18 sets, about 55 minutes")]]
         .map(([n, s], i) => `<div class="row ses"><span class="sub n">${i + 1}</span><div><div class="nm">${n}</div><div class="sub">${s}</div></div></div>`).join("")}
       <div class="sub">${L("e altre 2", "and 2 more")}</div><div class="btn in">${L("Aggiungi il programma", "Add program")}</div></div>`,
-    // Lo Storico per settimana: lo scarto sulla settimana prima, a questo punto, e le sessioni col disco.
+    // Lo Storico per settimana (2026-11-30): lo scarto sulla settimana prima, a questo punto, e le sedute
+    // con la durata in colonna a destra.
     storico: () => `<div class="mini hist"><div class="hseg"><span>${L("Giorno", "Day")}</span><span class="on">${L("Settimana", "Week")}</span><span>${L("Mese", "Month")}</span><span>${L("Anno", "Year")}</span></div>
       <div class="ok red">${I.trend}${L("Questa settimana", "This week")}</div>
       <div class="row head"><span class="d30">+640 kg</span><span class="sub">${L("sulla settimana prima, a questo punto", "vs the week before, at this point")}</span></div>
-      <div class="stats four"><div><span class="d22">3</span><span class="sub">${L("sessioni", "sessions")}</span></div><div><span class="d22">${L("18,6 t", "18.6 t")}</span><span class="sub">volume</span></div><div><span class="d22">3h 05m</span><span class="sub">${L("tempo", "time")}</span></div><div><span class="d22 red">7</span><span class="sub">${L("record", "PRs")}</span></div></div>
-      ${[["16", L("gio", "Thu"), L("Gambe A", "Legs A"), L("58 min, 19 serie", "58 min, 19 sets"), 3], ["14", L("mar", "Tue"), "Pull A", L("62 min, 22 serie", "62 min, 22 sets"), 2]]
-        .map(([d, w, n, s, r]) => `<div class="row ses"><div class="day"><span class="d22">${d}</span><span class="sub">${w}</span></div><div class="grow"><div class="nm">${n}</div><div class="sub">${s}, <span class="red">${r} ${L("record", "PRs")}</span></div></div><span class="pl" style="width:28px">${closed()}</span></div>`).join("")}</div>`,
+      <div class="stats four"><div><span class="d22">3</span><span class="sub">${L("allenamenti", "workouts")}</span></div><div><span class="d22">${L("18,6 t", "18.6 t")}</span><span class="sub">volume</span></div><div><span class="d22">3 h</span><span class="sub">${L("durata", "duration")}</span></div><div><span class="d22 row cupn"><span class="red">${I.trophy}</span>7</span><span class="sub">${L("record", "PRs")}</span></div></div>
+      ${[["16", L("gio", "Thu"), L("Gambe A", "Legs A"), L("19 serie, 3 record", "19 sets, 3 PRs"), 58], ["14", L("mar", "Tue"), "Pull A", L("22 serie, 2 record", "22 sets, 2 PRs"), 62]]
+        .map(([d, w, n, s, m]) => `<div class="row ses"><div class="day"><span class="d22">${d}</span><span class="sub">${w}</span></div><div class="grow"><div class="nm">${n}</div><div class="sub">${s}</div></div><div class="day"><span class="d22">${m}</span><span class="sub">min</span></div></div>`).join("")}</div>`,
   };
   document.querySelectorAll("[data-art]").forEach((el) => (el.innerHTML = arts[el.dataset.art]()));
 
@@ -212,39 +215,42 @@
     pieces.forEach((p, i) => { p.classList.toggle("done", i < d); p.classList.toggle("now", i === d); });
     // Il disco della seduta in alto: finito lo Squat, il primo dei cinque esercizi diventa rosso.
     headPlate.innerHTML = plate(5, end ? 1 : 0);
-    // Il segno accanto al nome: il mirino con la serie che serve, a esercizio finito a parole.
-    $("[data-goal]").innerHTML = end ? `<b class="red">${L("2,5 kg", "2.5 kg")}</b><span class="sub">${L("più della volta scorsa", "more than last time")}</span>`
-      : `${I.scope}<b>${x(SETS[d][0], SETS[d][1])}</b>`;
+    // Il segno accanto al nome (2026-11): grigio, di quanto batti la volta scorsa facendo le serie come sono
+    // scritte; a esercizio finito rosso, a parole.
+    const ahead = `<b class="ink2">${L("+2,5 kg", "+2.5 kg")}</b>`;
+    $("[data-goal]").innerHTML = end ? `<b class="red">${L("2,5 kg", "2.5 kg")}</b><span class="sub">${L("più della volta scorsa", "more than last time")}</span>` : ahead;
     $("[data-dock-n]").textContent = end ? "1" : `${d + 1}`;
     $("[data-dock-val]").textContent = end ? xkg(NEXT_EX[1], NEXT_EX[2]) : xkg(SETS[d][0], SETS[d][1]);
     $("[data-dock-sub]").textContent = end ? NEXT_EX[0] : SQUAT;
-    // Il foglio del riposo: la serie che viene dopo, com'era la volta scorsa e il mirino.
+    // Il foglio del riposo: la serie che viene dopo, com'era la volta scorsa e il segno dell'esercizio.
     const [name, w, r, k, pw, pr] = end ? [NEXT_EX[0], NEXT_EX[1], NEXT_EX[2], 0, NEXT_EX[1], NEXT_EX[2]]
       : [SQUAT, SETS[d][0], SETS[d][1], d, PREV[d][0], PREV[d][1]];
     $("[data-rest-n]").textContent = `${k + 1}`;
     $("[data-rest-sub]").textContent = name;
     $("[data-rest-val]").textContent = xkg(w, r);
     $("[data-rest-last]").textContent = L(`Scorsa ${x(pw, pr)}`, `Last ${x(pw, pr)}`);
-    $("[data-rest-goal]").innerHTML = `${I.scope}<b>${x(w, r)}</b>`;
+    $("[data-rest-goal]").innerHTML = end ? "" : ahead;
   }
 
   // Al polso: la sezione del watch, col meccanismo del racconto (l'utente, 2026-11-03: "una sezione dedicata
   // al watch, con meccanismi simili a quelli delle animazioni del phone"). Le schermate sono quelle dell'app
-  // (BroliWatch): "Tocca a" con Inizia, la serie con Fatta, il peso con la corona, il riposo, "Riposo
+  // (BroliWatch): "Tocca a" con Inizia, la serie con Fatta (peso e reps in due riquadri, 2026-11-27), il peso con la corona, il riposo, "Riposo
   // finito", "Allenamento finito" con calorie e battito medio.
   const flame = `<svg viewBox="0 0 24 24" class="i"><path d="M12.6 2.5c.4 3-1.6 4.6-3 6.3C8.3 10.4 7 12 7 14.6A5 5 0 0 0 12 19.5a5 5 0 0 0 5-4.9c0-2.4-1.3-3.6-2.2-4.9-.3 1.6-1 2.6-2 3 .7-3.1-.1-6.9-.2-10.2z" fill="currentColor"/></svg>`;
   const heart = `<svg viewBox="0 0 24 24" class="i"><path d="M12 20.2s-7.6-4.6-8.9-9.3C2.2 7.5 4.4 4.6 7.6 4.6c1.9 0 3.4 1.1 4.4 2.6 1-1.5 2.5-2.6 4.4-2.6 3.2 0 5.4 2.9 4.5 6.3-1.3 4.7-8.9 9.3-8.9 9.3z" fill="currentColor"/></svg>`;
   const bell = `<svg viewBox="0 0 24 24" class="i"><path d="M12 3a6 6 0 0 0-6 6v4.2L4.3 16.5a.9.9 0 0 0 .8 1.3h13.8a.9.9 0 0 0 .8-1.3L18 13.2V9a6 6 0 0 0-6-6zM9.8 19.5a2.3 2.3 0 0 0 4.4 0z" fill="currentColor"/></svg>`;
   const wscreens = {
     list: () => `<div class="w-time">18:40</div><div class="w-pad"><div class="w-card"><div class="sub">${L("Tocca a", "Up next")}</div>
-      <b class="w-name">${L("Gambe A", "Legs A")}</b><div class="sub">${L("5 esercizi", "5 exercises")}</div>
+      <b class="w-name">${L("Gambe A", "Legs A")}</b><div class="sub">${L("5 esercizi, 19 serie", "5 exercises, 19 sets")}</div>
       <div class="btn w" data-w-start>${I.play}${L("Inizia", "Start")}</div></div>
       <div class="w-row"><b>Push A</b><span class="sub">${L("6 esercizi", "6 exercises")}</span></div></div>`,
     set: () => `<div class="w-time">${I.run}18:42</div><div class="w-pad set-w"><div class="row between w-top"><div><b>${SQUAT}</b><div class="sub">${L("Serie 1 di 4", "Set 1 of 4")}</div></div><span class="round w-more">${I.more}</span></div>
-      <div class="row"><span class="pl" style="width:62px" data-w-plate></span><div class="w-num"><span class="d40" data-w-kg>${kg(80)}</span><span class="u">×</span><span class="d30">8</span></div></div>
+      <div class="row w-boxes"><span class="w-box" data-w-kg>${kg(80)}</span><span class="u">×</span><span class="w-box">8</span></div>
+      <div class="row between w-detail"><span class="pl" style="width:20px" data-w-plate></span><span class="sub">${L("Scorsa", "Last")} ${x(80, 8)}</span></div>
       <div class="btn w" data-w-done>${I.check}${L("Fatta", "Done")}</div></div><div class="dots"><i></i><i class="on"></i><i></i></div>`,
-    crown: () => `<div class="w-time">${I.run}18:42</div><div class="w-pad w-edit"><div class="sub">${L("kg, ruota la corona", "kg, turn the crown")}</div>
-      <div class="w-big" data-w-crownval>${kg(80)}</div><div class="sub">${L("Scorsa", "Last")} ${x(80, 8)}</div></div>`,
+    crown: () => `<div class="w-time">${I.run}18:42</div><div class="w-pad w-edit"><div class="sub">${L("Peso", "Weight")}</div>
+      <div class="w-big" data-w-crownval>${kg(80)}</div><span class="w-step">${L("kg, passo 2,5", "kg, step 2.5")}${I.down}</span>
+      <div class="row between w-rounds"><span class="round w">${I.minus}</span><span class="round w go">${I.check}</span><span class="round w">${I.plus}</span></div></div>`,
     rest: () => `<div class="w-time">${I.run}18:43</div><div class="w-pad"><span class="sub">${L("Riposo", "Rest")}</span>
       <div class="d54" data-w-rc>2:00</div><div class="bar"><i data-w-rbar></i></div>
       <div class="row small"><span class="pl" style="width:22px">${plate(4, 1)}</span><span class="sub">${L("Poi", "Next")}</span><b class="d20">${x(85, 8)}</b></div>
@@ -312,7 +318,7 @@
       if (!instant && next === 1 && prev === 0) { tap(startBtn); later(() => show("set"), 160); }
       else show(screenOf(next));
       // Il disco della serie: un pezzo rosso dopo Fatta. Il peso: 85 dopo la corona.
-      plateEl.innerHTML = plate(4, next >= 3 ? 1 : 0, "1");
+      plateEl.innerHTML = plate(4, next >= 3 ? 1 : 0);
       if (next !== 2) { const v = next >= 3 ? 85 : 80; kgEl.textContent = kg(v); }
       if (!instant && next === 3 && prev === 2) { tap(doneBtn, 240); }
       if (!instant && next === 5 && prev === 4) { devices.classList.add("bell"); later(() => devices.classList.remove("bell"), 1400); }
