@@ -30,7 +30,8 @@
   var header = document.querySelector(".site-header");
   var button = header.querySelector(".theme");
   var meta = document.querySelector('meta[name="theme-color"]');
-  function tint() { if (meta) meta.content = root.dataset.theme === "light" ? "#EEEDE8" : "#0D0D0E"; }
+  // Il colore della barra di Safari è il fondo del tema, letto dal CSS: così segue anche le feste.
+  function tint() { if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim(); }
   function paint() {
     tint();
     button.classList.toggle("theme-toggle--toggled", root.dataset.theme === "dark");

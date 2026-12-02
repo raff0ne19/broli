@@ -538,3 +538,25 @@ html[data-lang="it"] .cols .en, html[data-lang="en"] .cols .it { display: none; 
 /* I dispositivi stanno dritti (2026-10-21): l'inclinazione 3D legata allo scroll, lo spessore e i pezzi
    che uscivano con l'ombra erano la vetrina di ogni landing generata. Si muove solo ciò che si muove
    nell'app (il disco, il riposo). */
+
+/* Natale (interruttore in prefs.js): il disco della copertina diventa una pallina appesa a un filo che
+   scende da sotto l'intestazione. Il gancio è quello delle palline vere: un cappuccio d'acciaio che morde il
+   bordo del disco (alto 3,5 unità su 100 nel disegno: -0,033 em; la fessura delle ore 12 va coperta, sennò il cappuccio galleggia) e un anellino dove entra il filo.
+   Il pendolo: quando il disco ha finito di riempirsi riceve una spinta e smorza fino a fermarsi (il
+   dondolio continuo distraeva, 2026-12-02), sempre con lo stesso mezzo periodo (1,6 s), fermo agli
+   estremi e veloce in mezzo. Al massimo 2°: le lettere sono vicine. */
+[data-festa="natale"] .cover .wordmark .o { transform-origin: 50% -2.2em; animation: pallina 8s 2s both; }
+[data-festa="natale"] .cover .wordmark .o::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + .1em); width: 2px; height: 2.1em; margin-left: -1px; background: linear-gradient(transparent, var(--ink3) 45%); }
+[data-festa="natale"] .cover .wordmark .o::after { content: ""; position: absolute; left: 50%; top: -.135em; width: .15em; height: .171em; margin-left: -.075em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3ClinearGradient id='s'%3E%3Cstop offset='0' stop-color='%237C7F86'/%3E%3Cstop offset='.45' stop-color='%23D3D5DA'/%3E%3Cstop offset='1' stop-color='%237C7F86'/%3E%3C/linearGradient%3E%3Ccircle cx='7' cy='3.5' r='2.4' fill='none' stroke='%23A6A9AF' stroke-width='1.3'/%3E%3Crect x='2' y='5.6' width='10' height='7.4' rx='1.3' fill='url(%23s)'/%3E%3Cpath d='M4.5 6.4v5.8M7 6.4v5.8M9.5 6.4v5.8' stroke='%23000' stroke-opacity='.16' stroke-width='.6'/%3E%3Crect x='1' y='11.8' width='12' height='2.7' rx='1' fill='%236E7178'/%3E%3C/svg%3E") no-repeat top center / 100% auto; }
+/* La spinta: 0 → 2° di slancio (rallenta e basta), poi da estremo a estremo come un pendolo vero. */
+@keyframes pallina {
+  0% { transform: rotate(0); animation-timing-function: cubic-bezier(.61, 1, .88, 1); }
+  10% { transform: rotate(2deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  30% { transform: rotate(-1.6deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  50% { transform: rotate(1.1deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  70% { transform: rotate(-.6deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  90% { transform: rotate(.25deg); animation-timing-function: cubic-bezier(.37, 0, .63, 1); }
+  100% { transform: rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { [data-festa="natale"] .cover .wordmark .o { animation: none; } }

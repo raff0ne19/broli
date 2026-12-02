@@ -16,8 +16,10 @@
   --mark-arr-a: #561B19; --mark-arr-b: #46110F;
   color-scheme: dark;
 }
-/* Il tema lo sceglie prefs.js (scelta salvata, altrimenti il sistema) prima che la pagina si disegni. */
-[data-theme="light"] {
+/* Il tema lo sceglie prefs.js (scelta salvata, altrimenti il sistema) prima che la pagina si disegni.
+   A Natale il chiaro diventa verde pino (sotto), ma le schermate dell'app restano gesso: il telefono e le
+   anteprime delle tessere riprendono qui i colori del chiaro (la tessera grande e il watch hanno i loro). */
+[data-theme="light"], [data-festa="natale"][data-theme="light"] :is(.phone, .tile:not(.big) .mini, .tile .duo) {
   --bg: #EEEDE8; --raised: #F9F8F5; --raised2: #E2E1DB; --ink: #15171A; --ink2: #55595F; --ink3: #9C9DA2;
   --line: rgba(21,23,26,.08); --heat-text: #C41E16; --shade: rgba(21,23,26,.22);
   --pl-empty: #C6C5BF;
@@ -26,6 +28,23 @@
   --mark-arr-a: #EFB4AD; --mark-arr-b: #DFA9A4;
   color-scheme: light;
 }
+/* Natale (interruttore in prefs.js): il chiaro diventa verde pino col testo chiaro (2026-12-02). Link in
+   corallo: il rosso sul verde era sotto 3:1. Il pezzo in corso del marchio: il rosso al 32% sul verde. */
+[data-festa="natale"][data-theme="light"] {
+  --bg: #1F4A33; --raised: #275A3F; --raised2: #2F6649; --ink: #F4F2EC; --ink2: #C5D2C8; --ink3: #8FA597;
+  --line: rgba(255,255,255,.12); --heat-text: #FFB4AA; --shade: rgba(0,0,0,.5); --pl-empty: #3B6B51;
+  --mark-arr-a: #5D3E2B; --mark-arr-b: #523B28;
+  color-scheme: dark;
+}
+/* Le anteprime senza un colore loro ereditavano il testo chiaro del verde, bianco su bianco (2026-12-02). */
+[data-festa="natale"][data-theme="light"] :is(.phone, .tile:not(.big) .mini, .tile .duo) { color: var(--ink); }
+/* La tessera grande, di gomma anche nel chiaro, sul verde stonava accanto alle altre due (2026-12-02):
+   a Natale prende il loro verde, e il suo testo il chiaro del verde (il grigio della gomma era a 2,4:1).
+   L'anteprima dello storico dentro resta scura, coi suoi grigi. */
+[data-festa="natale"][data-theme="light"] .tile.big { background: #275A3F; }
+[data-festa="natale"][data-theme="light"] .tile.big .tx { --ink2: #C5D2C8; }
+/* Il piè di pagina resta di gomma: lì il pezzo in corso è quello dello scuro. */
+[data-festa="natale"][data-theme="light"] .site-footer { --mark-arr-a: #561B19; --mark-arr-b: #46110F; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
@@ -121,8 +140,8 @@ h2 { font-size: 24px; margin: 40px 0 8px; }
 .ft-links a:hover, .ft-links button:hover { color: var(--ink); }
 .ft-links [aria-current], .ft-links [aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 .ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: var(--ink2); }
-/* Il nome gigante: il disco al posto della o, tagliato dal fondo della fascia. */
-.site-footer .giant { display: block; font-size: min(27vw, 330px); line-height: .8; margin: 28px 0 -.16em -.04em; color: var(--ink); white-space: nowrap; }
+/* Il nome in fondo, piccolo e a colori: gigante e a tutta larghezza era troppo (2026-12-02). */
+.site-footer .end { display: block; font-size: 64px; line-height: 1; margin: 48px 0 40px; color: var(--ink); white-space: nowrap; }
 .site-footer.plain { background: none; color: var(--ink2); display: flex; flex-wrap: wrap; gap: 18px; max-width: 680px; margin: 48px auto 40px; padding: 0 20px; }
 .site-footer.plain a { color: var(--ink2); }
 @media (max-width: 760px) {
@@ -132,3 +151,6 @@ h2 { font-size: 24px; margin: 40px 0 8px; }
 }
 
 @media (max-width: 480px) { h1 { font-size: 32px; } }
+
+/* Le feste (interruttore in prefs.js, effetti in festa.js). La neve cade sopra tutto e non si tocca. */
+.neve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }

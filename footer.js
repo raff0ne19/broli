@@ -1,7 +1,8 @@
 // Il piè di pagina di tutte le pagine (strada B, 2026-11-03): una fascia di gomma nera anche nel tema
 // chiaro, che chiude la pagina. Dentro: la beta su TestFlight (col QR su desktop, perché dal Mac TestFlight
-// non si installa), i link a gruppi, lingua e tema, la firma dell'app, e "broli" gigante col disco al posto
-// della o. Prima ogni pagina aveva il suo piè di pagina scritto a mano, e a qualcuna mancava un link.
+// non si installa), i link a gruppi, lingua e tema, la firma dell'app, e "broli" col disco al posto della o
+// (gigante fino al 2026-12-02, ora piccolo). Prima ogni pagina aveva il suo piè di pagina scritto a mano,
+// e a qualcuna mancava un link.
 // Lo script sta dove va il piè di pagina e lo scrive lì; senza JavaScript resta il <noscript> della pagina.
 (function () {
   var root = document.documentElement, it = root.dataset.lang === "it";
@@ -35,7 +36,7 @@
       "</div>" +
       '<div class="ft-base"><span>© 2026 Raffaele Esposito. <i>' + L("Scritta e curata da un frontend dev.", "Written and looked after by a frontend dev.") + "</i></span>" +
         (here === "index" ? "<span>" + L("Le schermate sono illustrazioni dell'app.", "Screens are illustrations of the app.") + "</span>" : "") + "</div>" +
-      '<span class="wordmark giant" aria-hidden="true">' + window.Plate.logotype() + "</span>" +
+      '<span class="wordmark end" aria-hidden="true">' + window.Plate.logotype() + "</span>" +
     "</div></footer>");
 
   // Il tema: Sistema toglie la scelta salvata e segue il telefono; l'intestazione resta allineata.

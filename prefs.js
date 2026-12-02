@@ -26,4 +26,14 @@
     document.head.appendChild(c);
   }
   root.dataset.theme = theme === "light" || theme === "dark" ? theme : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+
+  // L'interruttore delle feste: "natale", oppure "" per il sito di tutti i giorni. Accesa, mette
+  // html[data-festa] (i ritocchi in style.css) e carica festa.js (la neve). Spenta, non carica niente.
+  var festa = "natale";
+  if (festa) {
+    root.dataset.festa = festa;
+    var s = document.createElement("script");
+    s.src = "festa.js?v=20261202";
+    document.head.appendChild(s);
+  }
 })();
