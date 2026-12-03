@@ -33,7 +33,7 @@
   if (festa) {
     root.dataset.festa = festa;
     var s = document.createElement("script");
-    s.src = "festa.js?v=20261202";
+    s.src = "festa.js?v=20261202b";
     document.head.appendChild(s);
   }
 })();

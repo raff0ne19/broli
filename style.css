@@ -153,4 +153,6 @@ h2 { font-size: 24px; margin: 40px 0 8px; }
 @media (max-width: 480px) { h1 { font-size: 32px; } }
 
 /* Le feste (interruttore in prefs.js, effetti in festa.js). La neve cade sopra tutto e non si tocca. */
-.neve { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+.neve { position: fixed; top: 0; left: 0; width: 100%; z-index: 40; pointer-events: none; }
+/* La neve posata (festa.js): attaccata alla pagina, sotto l'intestazione che ci passa sopra. */
+.neve-posata { position: absolute; top: 0; left: 0; z-index: 29; pointer-events: none; }
