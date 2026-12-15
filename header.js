@@ -24,7 +24,7 @@
     link("support", "support", it ? "Supporto" : "Support", "wide") +
     '<a class="wide lang" href="?lang=' + (it ? "en" : "it") + '" lang="' + (it ? "en" : "it") + '" aria-label="' + (it ? "English" : "Italiano") + '">' + (it ? "EN" : "IT") + "</a>" +
     '<button class="theme theme-toggle" type="button" aria-label="' + (it ? "Cambia tema" : "Switch theme") + '">' + toggle + "</button>" +
-    '<a class="try" href="beta">' + (it ? "Provala" : "Try it") + "</a></nav></div>" +
+    '<a class="try" href="https://apps.apple.com/app/broli-diario-palestra/id6826133955">' + (it ? "Prenota" : "Pre-order") + "</a></nav></div>" +
     '<div class="pfilo" aria-hidden="true"><b></b></div></header>');
 
   var header = document.querySelector(".site-header");
