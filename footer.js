@@ -1,6 +1,6 @@
 // Il piè di pagina di tutte le pagine (strada B, 2026-11-03): una fascia di gomma nera anche nel tema
-// chiaro, che chiude la pagina. Dentro: la beta su TestFlight (col QR su desktop, perché dal Mac TestFlight
-// non si installa), i link a gruppi, lingua e tema, la firma dell'app, e "broli" col disco al posto della o
+// chiaro, che chiude la pagina. Dentro: Broli sull'App Store (col QR su desktop, perché l'app è per iPhone;
+// fino al 2026-12-15 era la beta su TestFlight), i link a gruppi, lingua e tema, la firma dell'app, e "broli" col disco al posto della o
 // (gigante fino al 2026-12-02, ora piccolo). Prima ogni pagina aveva il suo piè di pagina scritto a mano,
 // e a qualcuna mancava un link.
 // Lo script sta dove va il piè di pagina e lo scrive lì; senza JavaScript resta il <noscript> della pagina.
@@ -18,11 +18,11 @@
     '<footer class="site-footer"><div class="ft-in">' +
       '<div class="ft-close"><div>' +
         '<h2 class="say">' + L("Broli per iPhone e Apple Watch", "Broli for iPhone and Apple Watch") + "</h2>" +
-        "<p>" + L("Gratis su TestFlight, l'app di Apple per le beta. Sull'App Store a gennaio 2027.", "Free on TestFlight, Apple's app for betas. On the App Store in January 2027.") + "</p>" +
-        '<a class="cta" href="beta">' + L("Provala su TestFlight", "Try it on TestFlight") + "</a>" +
+        "<p>" + L("Gratis sull'App Store dall'11 gennaio 2027. Se la prenoti, quel giorno la trovi già sull'iPhone.", "Free on the App Store from January 11, 2027. Pre-order it and it's on your iPhone that day.") + "</p>" +
+        '<a class="cta" href="https://apps.apple.com/app/broli-diario-palestra/id6826133955">' + L("Prenotala sull'App Store", "Pre-order on the App Store") + "</a>" +
       "</div>" +
-      '<figure class="qr"><span class="tile"><img src="assets/qr-beta.svg" width="112" height="112" alt="' +
-        L("QR per installare la beta di Broli su TestFlight", "QR code to install the Broli beta on TestFlight") + '"></span>' +
+      '<figure class="qr"><span class="tile"><img src="assets/qr-appstore.svg" width="112" height="112" alt="' +
+        L("QR per aprire Broli sull'App Store", "QR code to open Broli on the App Store") + '"></span>' +
         "<figcaption>" + L("Inquadra con l'iPhone", "Scan with your iPhone") + "</figcaption></figure></div>" +
       '<div class="ft-links">' +
         "<div><h3>Broli</h3>" + link("storia", "storia", L("Storia", "Story")) + link("support", "support", L("Supporto", "Support")) +
