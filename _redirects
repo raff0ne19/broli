@@ -1,13 +1,11 @@
 # Redirect serviti da Cloudflare Pages (il file non è una pagina: Pages lo legge e non lo pubblica).
-# /beta è il link da condividere (Instagram, sito, plugin di ChatGPT): corto, tutto minuscolo, e
-# all'uscita sullo store si cambia qui sotto per far puntare all'App Store i link già condivisi.
-# 302 e non 301: un redirect permanente i browser lo ricordano e non vedrebbero il cambio.
-/beta  https://testflight.apple.com/join/TQ2yYNd8  302
-# /ig: la stessa beta dal gruppo TestFlight "Instagram", per contare in App Store Connect chi arriva da lì
-# (link in bio e sticker delle storie). Il codice ha maiuscole: Instagram lo rompeva, da qui il redirect.
-/ig  https://testflight.apple.com/join/8Ssxt8Rn  302
-# /threads: la stessa beta dal gruppo TestFlight "Threads" (2026-11-16), per contare chi arriva dai post di Threads.
-/threads  https://testflight.apple.com/join/EZfAPC29  302
+# /beta, /ig e /threads erano i link della beta pubblica (TestFlight; /ig e /threads coi gruppi "Instagram" e
+# "Threads"), già sparsi in Reel, commenti, post di Threads e nel plugin di ChatGPT. Dal 2026-12-17 la beta è
+# solo su richiesta personale: portano alla pagina dell'App Store, dove Broli si prenota fino all'11 gennaio 2027.
+# 302 e non 301: un redirect permanente i browser lo ricordano e non vedrebbero un cambio futuro.
+/beta  https://apps.apple.com/app/broli-diario-palestra/id6826133955  302
+/ig  https://apps.apple.com/app/broli-diario-palestra/id6826133955  302
+/threads  https://apps.apple.com/app/broli-diario-palestra/id6826133955  302
 # /story: il nome inglese porta alla stessa pagina, che sceglie la lingua da sé.
 /story  /storia  301
 # /chatgpt: la pagina del plugin di Broli nel catalogo di ChatGPT (approvato il 2026-11-11). Da lì si installa,
